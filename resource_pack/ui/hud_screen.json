@@ -221,6 +221,16 @@
               "offset": [ -40, 13 ],
               "anchor_from": "bottom_right",
               "anchor_to": "bottom_right",
+              "bindings": [
+                {
+                  "binding_name": "#hud_title_text_string"
+                },
+                {
+                  "binding_type": "view",
+                  "source_property_name": "(not (#hud_title_text_string = 'hide_custom_hud'))",
+                  "target_property_name": "#visible"
+                }
+              ],
               "controls": [
                 {
                   "creative_padding": {
@@ -280,29 +290,47 @@
               "layer": 1
             }
           },
-          { 
-            "@coin.coin_panel": {
-              "layer": 10
-            } 
-          },
           {
-          "@navigation_panel.navigation_panel_parent": {
-              "layer": 20
-            }
-          },
-          {
-            "@hud.screen_middle_left_stack": {
-              "layer": 30
-            } 
-          },
-          {
-            "@notification.notification_text": {
-              "layer": 50
-            }
-          },
-          {
-            "@hud_crosshair.cursor_container": {
-              "layer": 600
+            "custom_hud_wrapper": {
+              "type": "panel",
+              "size": [ "100%", "100%" ],
+              "bindings": [
+                {
+                  "binding_name": "#hud_title_text_string"
+                },
+                {
+                  "binding_type": "view",
+                  "source_property_name": "(not (#hud_title_text_string = 'hide_custom_hud'))",
+                  "target_property_name": "#visible"
+                }
+              ],
+              "controls": [
+                { 
+                  "@coin.coin_panel": {
+                    "layer": 10
+                  } 
+                },
+                {
+                  "@navigation_panel.navigation_panel_parent": {
+                    "layer": 20
+                  }
+                },
+                {
+                  "@hud.screen_middle_left_stack": {
+                    "layer": 30
+                  } 
+                },
+                {
+                  "@notification.notification_text": {
+                    "layer": 50
+                  }
+                },
+                {
+                  "@hud_crosshair.cursor_container": {
+                    "layer": 600
+                  }
+                }
+              ]
             }
           }
         ]

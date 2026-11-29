@@ -23,6 +23,9 @@
 		"ibexx_itc:kit": {
 			"textures": ["textures/items/kit"]
 		},
+		"ibexx_itc:battery": {
+			"textures": ["textures/items/battery"]
+		},
 		"ibexx_itc:ammo": {
 			"textures": ["textures/items/ammo"]
 		},

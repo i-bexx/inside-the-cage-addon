@@ -32,7 +32,7 @@
         },
         "ibexx_itc:icon_pos_y": {
           "type": "float",
-          "range": [-20.0, 20.0],
+          "range": [-1.0, 27.0],
           "default": 0.0,
           "client_sync": true
         },
@@ -45,6 +45,7 @@
       }
     },
     "components": {
+      "minecraft:transient": {},
       "minecraft:inventory": {
         "container_type": "inventory",
         "inventory_size": 1,

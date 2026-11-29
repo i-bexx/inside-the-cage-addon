@@ -39,6 +39,7 @@
       }
     },
     "components": {
+      "minecraft:transient": {},
       "minecraft:renders_when_invisible": {},
       "minecraft:body_rotation_blocked": {},
       "minecraft:rideable": {

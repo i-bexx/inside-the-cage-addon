@@ -75,8 +75,22 @@ export async function spawnCages() {
 
 export async function despawnCages() {
     isCageSpawnerActive = false;
+    const overworld = world.getDimension("overworld");
 
-    world.getDimension("overworld").runCommand("kill @e[type=ibexx_itc:cage]");
+    const rawLocations = world.getDynamicProperty("active_cage_locations");
+    const savedLocations = JSON.parse(rawLocations ?? "[]");
+
+    for (const entry of savedLocations) {
+        await loadTickingArea(overworld, entry.locationObject, entry.areaName);
+
+        for (const cage of overworld.getEntities({ type: CONFIG.CAGE_ID }))
+            cage.remove();
+
+        removeTickingArea(entry.areaName);
+    }
+
+    for (const cage of overworld.getEntities({ type: CONFIG.CAGE_ID }))
+        cage.remove();
 
     tickingAreaLocations = [];
     world.setDynamicProperty("active_cage_locations", JSON.stringify(tickingAreaLocations));

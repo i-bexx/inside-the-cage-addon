@@ -88,7 +88,22 @@ async function spawnCoin() {
 }
 
 export async function despawnCoins() {
-    world.getDimension("overworld").runCommand("kill @e[type=ibexx_itc:coin]");
+    const overworld = world.getDimension("overworld");
+
+    const rawLocations = world.getDynamicProperty("active_coin_locations");
+    const savedLocations = JSON.parse(rawLocations ?? "[]");
+
+    for (const entry of savedLocations) {
+        await loadTickingArea(overworld, entry.locationObject, entry.areaName);
+
+        for (const coin of overworld.getEntities({ type: CONFIG.ENTITY_TYPE }))
+            coin.remove();
+
+        removeTickingArea(entry.areaName);
+    }
+
+    for (const coin of overworld.getEntities({ type: CONFIG.ENTITY_TYPE }))
+        coin.remove();
 
     tickingAreaLocations = [];
     world.setDynamicProperty("active_coin_locations", JSON.stringify(tickingAreaLocations));

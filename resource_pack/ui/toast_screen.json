@@ -103,7 +103,7 @@
         "binding_type": "view",
         "resolve_sibling_scope": true,
         "source_control_name": "item_renderer",
-        "source_property_name": "(#item_id_aux = 56950784)",
+        "source_property_name": "(#item_id_aux = 57409536)",
         "target_property_name": "#visible"
       }
     ],
