@@ -11,9 +11,9 @@ const DOSSIER_ITEM_ID = "ibexx_itc:case_dossier";
 const DOSSIER_ENTITY_ID = "ibexx_itc:dossier";
 const DOSSIER_ICON_ENTITY_ID = "ibexx_itc:dossier_icon";
 
-const OWNER_DYNAMIC_PROP = "ibexx_itc:dossier_owner";
-const SAVED_STATE_PROP = "ibexx_itc:dossier_saved_state";
-const LAST_PAGE_PROP = "ibexx_itc:dossier_last_page";
+const DOSSIER_OWNER_DYNAMIC_PROP = "dossier_owner";
+const PLAYER_SAVED_STATE_DYNAMIC_PROP = "dossier_saved_state";
+const LAST_PAGE_DYNAMIC_PROP = "dossier_last_page";
 
 // 400 x 260 Canvas & Cursor Math (Matches dossier.entity.json pre_animation)
 const CANVAS_CENTER_X = 200;
@@ -71,29 +71,11 @@ const lastOpenAttemptTick = new Map();
 // 3D ICON MANAGEMENT (GEAR & WEAPONS PAGES)
 // ============================================================================
 
-function spawnIconEntity(session) {
-    const iconEntity = session.player.dimension.spawnEntity(
-        DOSSIER_ICON_ENTITY_ID,
-        session.entity.location
-    );
-    iconEntity.setRotation({ x: 0, y: 0 });
-    iconEntity.setDynamicProperty(OWNER_DYNAMIC_PROP, session.player.id);
-    iconEntity.setProperty("ibexx_itc:rotation", session.yaw);
-    iconEntity.setProperty("ibexx_itc:ahead", session.ahead);
-    iconEntity.setProperty("ibexx_itc:icon_scale", 0);
-    session.player.setPropertyOverrideForEntity(iconEntity, "ibexx_itc:visible", true);
-
-    const holder = { entity: iconEntity, itemId: undefined };
-    session.icons.push(holder);
-    return holder;
-}
-
 function updatePage3DIcons(session) {
-    const slots = PAGE_3D_ICONS[session.page] ?? [];
+    const slots = PAGE_3D_ICONS[session.page] ?? []; // Checks if there must be any icon entity
 
-    while (session.icons.length < slots.length) {
-        spawnIconEntity(session);
-    }
+    while (session.icons.length < slots.length)
+        spawnIconEntity(session); // Summons and pushes entities into session.icons
 
     for (let i = 0; i < session.icons.length; i++) {
         const holder = session.icons[i];
@@ -123,12 +105,28 @@ function updatePage3DIcons(session) {
     }
 }
 
+function spawnIconEntity(session) {
+    const iconEntity = session.player.dimension.spawnEntity(
+        DOSSIER_ICON_ENTITY_ID,
+        session.entity.location
+    );
+    iconEntity.setRotation({ x: 0, y: 0 });
+    iconEntity.setDynamicProperty(DOSSIER_OWNER_DYNAMIC_PROP, session.player.id);
+    iconEntity.setProperty("ibexx_itc:rotation", session.yaw);
+    iconEntity.setProperty("ibexx_itc:ahead", session.ahead);
+    iconEntity.setProperty("ibexx_itc:icon_scale", 0);
+    session.player.setPropertyOverrideForEntity(iconEntity, "ibexx_itc:visible", true);
+
+    const holder = { entity: iconEntity, itemId: undefined };
+    session.icons.push(holder);
+    return holder;
+}
+
 function clearSessionIcons(session) {
     for (const holder of session?.icons ?? []) {
         if (isEntityValid(holder.entity)) {
-            try {
-                holder.entity.remove();
-            } catch {}
+            try { holder.entity.remove(); }
+            catch {  }
         }
     }
     if (session) session.icons = [];
@@ -142,8 +140,9 @@ async function openDossier(player) {
     if (!isEntityValid(player) || activeSessions.has(player.id)) return;
 
     const isValidPosture  = player.isOnGround && !player.isSneaking && !player.isFlying && !player.isGliding && !player.isSwimming;
+    const isHoldingDossier = player.getComponent("minecraft:equippable").getEquipment("Mainhand").typeId === DOSSIER_ITEM_ID;
 
-    if (!isHoldingDossier(player) || !isValidPosture  || player.getComponent("minecraft:riding")) return;
+    if (!isHoldingDossier || !isValidPosture || player.getComponent("minecraft:riding")) return;
 
     const nowTick = system.currentTick;
     if (nowTick - (lastOpenAttemptTick.get(player.id) ?? -100) < 10) return;
@@ -152,7 +151,7 @@ async function openDossier(player) {
 
     restorePlayerStateIfNeeded(player);
 
-    const savedPage = player.getDynamicProperty(LAST_PAGE_PROP);
+    const savedPage = player.getDynamicProperty(LAST_PAGE_DYNAMIC_PROP);
     const initialPage = (savedPage >= 0 && savedPage <= 5) ? savedPage : 0;
 
     const initialRot = player.getRotation();
@@ -160,7 +159,7 @@ async function openDossier(player) {
 
     // 0° +z
     // 90° -x
-    // -180° -z
+    // 180 / -180° -z
     // -90° +x
     // For this reason, sin() must be multiplied by -1
     const forwardDir = {
@@ -178,9 +177,9 @@ async function openDossier(player) {
         // Summons the dossier entity
         dossierEntity = player.dimension.spawnEntity(DOSSIER_ENTITY_ID, player.location);
         dossierEntity.setRotation({ x: 0, y: 0 });
-        dossierEntity.setDynamicProperty(OWNER_DYNAMIC_PROP, player.id);
+        dossierEntity.setDynamicProperty(DOSSIER_OWNER_DYNAMIC_PROP, player.id);
 
-        // Player yaw is in [-180, 180]. Subtract 180 so the -Z model faces the player (range becomes [-360, 0]),
+        // Player yaw ranges in [-180, 180]. Subtract 180 so the -Z model faces the player (range becomes [-360, 0]),
         // then wrap values below -180 back into [-180, 180].
         // The reason why it works only for the values below -180 is that the range must be between [-180, 180] in the game
         let modelYaw = initialRot.y - 180;
@@ -201,7 +200,7 @@ async function openDossier(player) {
             hud: hudToHide,
             perms: permsToLock
         };
-        player.setDynamicProperty(SAVED_STATE_PROP, JSON.stringify(savedState));
+        player.setDynamicProperty(PLAYER_SAVED_STATE_DYNAMIC_PROP, JSON.stringify(savedState));
 
         const aheadOffset = computeAheadOffset(player, headPos, forwardDir);
         dossierEntity.setProperty("ibexx_itc:ahead", aheadOffset);
@@ -257,7 +256,7 @@ async function openDossier(player) {
             keepVelocity: false
         });
 
-        // Tick +2: Mount player onto dossier rideable seat to lock movement & catch Sneak dismount
+        // Tick +2: Mount player onto dossier rideable seat to lock movement & catch sneak dismount
         await system.waitTicks(1);
 
         if (activeSessions.get(player.id) !== session || !isEntityValid(player) || !isEntityValid(dossierEntity)) return;
@@ -280,7 +279,7 @@ async function closeDossier(player) {
     activeSessions.delete(player?.id);
 
     if (session && isEntityValid(player))
-        player.setDynamicProperty(LAST_PAGE_PROP, session.page);
+        player.setDynamicProperty(LAST_PAGE_DYNAMIC_PROP, session.page);
 
     clearSessionIcons(session);
 
@@ -302,7 +301,7 @@ async function closeDossier(player) {
     const saved = session.savedState;
 
     try {
-        player.teleport(player.location, { rotation: { x: saved.rx, y: saved.ry }, keepVelocity: false});
+        player.teleport(player.location, { rotation: { x: saved.rx, y: saved.ry }, keepVelocity: false });
         player.camera.setCamera("minecraft:free", {
             location: session.headPos,
             rotation: { x: saved.rx, y: saved.ry },
@@ -317,31 +316,6 @@ async function closeDossier(player) {
 
     if (isEntityValid(player) && !activeSessions.has(player.id))
         restorePlayerStateIfNeeded(player);
-}
-
-function restorePlayerStateIfNeeded(player) {
-    if (!isEntityValid(player)) return;
-
-    const raw = player.getDynamicProperty(SAVED_STATE_PROP);
-    if (typeof raw !== "string") return;
-
-    player.setDynamicProperty(SAVED_STATE_PROP, undefined);
-    const saved = JSON.parse(raw);
-
-    player.camera.clear();
-    player.runCommand("camera @s fov_clear");
-
-    const perms = Array.isArray(saved.perms) ? saved.perms : MUST_BE_LOCKED_INPUT_CATEGORIES;
-    
-    for (const cat of perms)
-         player.inputPermissions.setPermissionCategory(cat, true);
-
-    if (saved.hud.length > 0)
-        player.onScreenDisplay.setHudVisibility(HudVisibility.Reset, saved.hud);
-
-    player.teleport(player.location, {rotation: { x: saved.rx, y: saved.ry }, keepVelocity: false});
-
-    slowUiTick(player);
 }
 
 function setDossierPage(session, newPage) {
@@ -385,6 +359,31 @@ function handleDossierClick(player) {
     }
 }
 
+function restorePlayerStateIfNeeded(player) {
+    if (!isEntityValid(player)) return;
+
+    const raw = player.getDynamicProperty(PLAYER_SAVED_STATE_DYNAMIC_PROP);
+    if (typeof raw !== "string") return;
+
+    player.setDynamicProperty(PLAYER_SAVED_STATE_DYNAMIC_PROP, undefined);
+    const saved = JSON.parse(raw);
+
+    player.camera.clear();
+    player.runCommand("camera @s fov_clear");
+
+    const perms = Array.isArray(saved.perms) ? saved.perms : MUST_BE_LOCKED_INPUT_CATEGORIES;
+    
+    for (const cat of perms)
+         player.inputPermissions.setPermissionCategory(cat, true);
+
+    if (saved.hud.length > 0)
+        player.onScreenDisplay.setHudVisibility(HudVisibility.Reset, saved.hud);
+
+    player.teleport(player.location, {rotation: { x: saved.rx, y: saved.ry }, keepVelocity: false});
+
+    slowUiTick(player);
+}
+
 export function isDossierOpen(player) { return activeSessions.has(player?.id); }
 
 // ============================================================================
@@ -412,22 +411,23 @@ world.afterEvents.entityHitEntity.subscribe(({ damagingEntity, hitEntity }) => {
 
 // Per-tick monitor: check dismount (Sneak), hotbar switch, or live souls_freed update
 system.runInterval(() => {
-    for (const [playerId, session] of activeSessions) {
+    for (const [ playerId, session ] of activeSessions) {
         const player = session.player;
 
         if (!isEntityValid(player)) {
             activeSessions.delete(playerId);
             clearSessionIcons(session);
+
             if (isEntityValid(session.entity)) {
-                try {
-                    session.entity.remove();
-                } catch {}
+                try { session.entity.remove(); }
+                catch {  }
             }
             continue;
         }
 
         try {
-            if (!isEntityValid(session.entity) || !isHoldingDossier(player) || player.isSneaking) {
+            const isHoldingDossier = player.getComponent("minecraft:equippable").getEquipment("Mainhand").typeId === DOSSIER_ITEM_ID;
+            if (!isEntityValid(session.entity) || !isHoldingDossier || player.isSneaking) {
                 closeDossier(player);
                 continue;
             }
@@ -443,14 +443,14 @@ system.runInterval(() => {
             // Live sync souls_freed scoreboard every 20 ticks while viewing STATUS (Page 5)
             if (system.currentTick % 20 === 0) {
                 const currentSouls = getCurrentSoulsFreed();
+
                 if (currentSouls !== session.soulsFreed) {
                     session.soulsFreed = currentSouls;
                     session.entity.setProperty("ibexx_itc:souls_freed", currentSouls);
                 }
             }
-        } catch {
-            closeDossier(player);
         }
+        catch { closeDossier(player); }
     }
 }, 1);
 
@@ -462,11 +462,6 @@ function clamp(value, min, max) { return value < min ? min : value > max ? max :
 
 function isEntityValid(entity) {
     try { return entity?.isValid === true; }
-    catch { return false; }
-}
-
-function isHoldingDossier(player) {
-    try { return player.getComponent("minecraft:equippable").getEquipment("Mainhand").typeId === DOSSIER_ITEM_ID; }
     catch { return false; }
 }
 
@@ -497,7 +492,7 @@ function computeAheadOffset(player, headPos, forwardDir) {
 
         const hitX = hit.block.location.x + hit.faceLocation.x;
         const hitZ = hit.block.location.z + hit.faceLocation.z;
-        const dist = (hitX - headPos.x) * forwardDir.x + (hitZ - headPos.z) * forwardDir.z;
+        const dist = (hitX - headPos.x) * forwardDir.x + (hitZ - headPos.z) * forwardDir.z; // Calculates the distance using trigonometry
 
         return clamp(dist - WALL_CLEARANCE - 0.1, 0, MAX_AHEAD_OFFSET);
     } catch {
