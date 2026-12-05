@@ -33,6 +33,11 @@
 					"type": "bool",
 					"default": true,
 					"client_sync": true
+				},
+				"ibexx_itc:is_dossier_open": {
+					"type": "bool",
+					"default": false,
+					"client_sync": true
 				}
 			},
 

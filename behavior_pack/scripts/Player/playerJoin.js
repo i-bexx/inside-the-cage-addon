@@ -103,6 +103,7 @@ world.afterEvents.playerSpawn.subscribe(async ({ player }) => {
         else {
             targetCoords = CONFIG.COORDS.GAME_SPAWN;
             player.addTag(CONFIG.TAGS.IN_LOBBY);
+            player.runCommand(`replaceitem entity @s slot.inventory 8 ibexx_itc:case_dossier 1 0 {"minecraft:item_lock": {"mode": "lock_in_inventory"}}`);
         }
     }
 
@@ -169,7 +170,7 @@ async function handleOwnerJoinLogic(player) {
     resetWorldDynamicPropertyData();
     resetEntitiesData(true);
 
-	commandsToResetTheGame(dimension);
+	commandsToResetTheGame(dimension, true);
     await despawnEntities();
     await ensureEntitiesAreReset();
 

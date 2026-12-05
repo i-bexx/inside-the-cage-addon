@@ -15,6 +15,7 @@ export async function roundCompleted() {
   for (const player of players) {
     cameraDeactivated(player, true);
 
+    player.runCommand("clear @s");
 		player.runCommand("inputpermission set @s movement disabled");
     player.triggerEvent("cannot_move_event");
     player.removeTag("show_in_round_personal_ui");

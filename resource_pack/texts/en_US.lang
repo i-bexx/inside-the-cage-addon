@@ -10,4 +10,4 @@ item.ibexx_itc:skip_cutscene=Skip cutscene
 item.ibexx_itc:restart_confirmation=§aNotification Panel
 item.ibexx_itc:end_round_confirmation=§cNotification Panel
 item.ibexx_itc:case_dossier=Case File Dossier
-action.hint.exit.ibexx_itc:dossier=Crawl or jump to close
+action.hint.exit.ibexx_itc:dossier=Crawl to close

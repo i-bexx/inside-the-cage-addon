@@ -104,6 +104,9 @@ export function commandsToResetPlayerData(player, playerJoined = false) {
   player.runCommand(`recipe take @s "*"`);
   player.runCommand("scoreboard players set @s Sanity 100");
 
+  if (!playerJoined && !isEliminated)
+    player.runCommand(`replaceitem entity @s slot.inventory 8 ibexx_itc:case_dossier 1 0 {"minecraft:item_lock": {"mode": "lock_in_inventory"}}`);
+
   player.removeTag("show_in_round_personal_ui");
 }
 
@@ -129,6 +132,7 @@ export function resetPlayerProperties(player) {
   player.setProperty("ibexx_itc:has_ammo", true);
   player.setProperty("ibexx_itc:is_shooting", false);
   player.setProperty("ibexx_itc:start_gun", true);
+  player.setProperty("ibexx_itc:is_dossier_open", false);
 }
 
 export function resetEntitiesData(ownerJoined = false) {
@@ -254,12 +258,15 @@ export async function despawnEntities() {
   await despawnCoins();
 }
 
-export function commandsToResetTheGame(dimension) {
+export function commandsToResetTheGame(dimension, ownerJoined = false) {
   const gameRestarted = ROUND_STATE_MAP.get("ROUND_RESTARTED");
   const gameEndedEarly = ROUND_STATE_MAP.get("ROUND_ENDED_EARLY");
 
   for (const cmd of COMMANDS_TO_RESET_GAME) 
     dimension.runCommand(cmd);
+
+  if (!ownerJoined)
+    dimension.runCommand(`replaceitem entity @a[tag=!eliminated] slot.inventory 8 ibexx_itc:case_dossier 1 0 {"minecraft:item_lock": {"mode": "lock_in_inventory"}}`);
 
   //If game restarted, the door shall remain closed
   //If game ended early, a different file will open the door

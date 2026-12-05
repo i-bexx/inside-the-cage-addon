@@ -219,6 +219,7 @@ async function openDossier(player) {
             savedState
         };
 
+        player.setProperty("ibexx_itc:is_dossier_open", true);
         activeSessions.set(player.id, session);
         setDossierPage(session, initialPage);
         slowUiTick(player);
@@ -248,12 +249,27 @@ async function openDossier(player) {
         player.camera.setFov({ fov: CAMERA_FOV, easeOptions: easeOptions(OPEN_EASE_SECONDS) });
 
         // Tick +1: Zero player head rotation so cursor starts at center (200, 130)
+        // Also start stand (for everyone, before mounting) and scale_down (local player only)
+        // after is_dossier_open=true has synced to the client.
         await system.waitTicks(1);
 
         if (activeSessions.get(player.id) !== session || !isEntityValid(player)) return;
         player.teleport(player.location, {
             rotation: { x: 0, y: 0 },
             keepVelocity: false
+        });
+
+        player.playAnimation("animation.ibexx_itc.dossier.stand", {
+            controller: "ibexx_itc.player_stand",
+            blendOutTime: 0,
+            stopExpression: "!query.property('ibexx_itc:is_dossier_open')"
+        });
+
+        player.playAnimation("animation.ibexx_itc.dossier.player_scale_down", {
+            players: [ player ],
+            controller: "ibexx_itc.player_scale",
+            blendOutTime: 0,
+            stopExpression: "!query.property('ibexx_itc:is_dossier_open')"
         });
 
         // Tick +2: Mount player onto dossier rideable seat to lock movement & catch sneak dismount
@@ -275,6 +291,7 @@ async function openDossier(player) {
 }
 
 async function closeDossier(player) {
+    player.setProperty("ibexx_itc:is_dossier_open", false);
     const session = activeSessions.get(player?.id);
     activeSessions.delete(player?.id);
 
@@ -306,6 +323,11 @@ async function closeDossier(player) {
             location: session.headPos,
             rotation: { x: saved.rx, y: saved.ry },
             easeOptions: easeOptions(CLOSE_EASE_SECONDS)
+        });
+        player.playAnimation("animation.ibexx_itc.dossier.player_scale_up", {
+            players: [ player ],
+            controller: "ibexx_itc.player_scale",
+            blendOutTime: 0
         });
     } catch {
         restorePlayerStateIfNeeded(player);
@@ -368,6 +390,7 @@ function restorePlayerStateIfNeeded(player) {
     player.setDynamicProperty(PLAYER_SAVED_STATE_DYNAMIC_PROP, undefined);
     const saved = JSON.parse(raw);
 
+    player.setProperty("ibexx_itc:is_dossier_open", false);
     player.camera.clear();
     player.runCommand("camera @s fov_clear");
 

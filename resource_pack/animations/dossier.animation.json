@@ -23,6 +23,50 @@
           "scale": ["v.hover_width", "v.hover_height", 1]
         }
       }
+    },
+    "animation.ibexx_itc.dossier.player_scale_down": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 0.15,
+      "bones": {
+        "root": {
+          "scale": {
+            "0.0": [1, 1, 1],
+            "0.15": [0, 0, 0]
+          }
+        }
+      }
+    },
+    "animation.ibexx_itc.dossier.player_scale_up": {
+      "loop": false,
+      "animation_length": 0.15,
+      "bones": {
+        "root": {
+          "scale": {
+            "0.0": [0, 0, 0],
+            "0.15": [1, 1, 1]
+          }
+        }
+      }
+    },
+    "animation.ibexx_itc.dossier.stand": {
+      "loop": true,
+      "bones": {
+        "leftArm": {
+          "rotation": ["q.is_riding ? 36 : 0", 0, 0]
+        },
+        "rightArm": {
+          "rotation": ["q.is_riding ? 36 : 0", 0, 0]
+        },
+        "root": {
+          "position": [0, "q.is_riding ? -6.4 : 0", 0]
+        },
+        "leftLeg": {
+          "rotation": ["q.is_riding ? 81 : 0", "q.is_riding ? 18 : 0", 0]
+        },
+        "rightLeg": {
+          "rotation": ["q.is_riding ? 81 : 0", "q.is_riding ? -18 : 0", 0]
+        }
+      }
     }
   }
 }

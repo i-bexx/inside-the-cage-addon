@@ -17,7 +17,8 @@ const CONFIG = {
         NEW_GAME: "ibexx_itc:new_game",
         CONTINUE: "ibexx_itc:continue",
         SKIP_ITEM: "ibexx_itc:skip_cutscene",
-        DOOR: "ibexx_itc:door"
+        DOOR: "ibexx_itc:door",
+        DOSSIER_ITEM: "ibexx_itc:case_dossier"
     },
     COORDS: {
         SPAWN_POINT: "-183 68 -97",
@@ -105,7 +106,8 @@ const COMMANDS = {
         `event entity @a[tag=${CONFIG.TAGS.CUTSCENE}] normal_event`,
         `tag @a remove ${CONFIG.TAGS.CUTSCENE}`,
         `fill ${CONFIG.COORDS.AIR_FILL_AREA} air`,
-        `event entity @e[type=${CONFIG.IDS.DOOR}] "door_0_event"`
+        `event entity @e[type=${CONFIG.IDS.DOOR}] "door_0_event"`,
+        `replaceitem entity @a slot.inventory 8 ${CONFIG.IDS.DOSSIER_ITEM} 1 0 {"minecraft:item_lock": {"mode": "lock_in_inventory"}}`
     ],
     SKIP_CLEANUP: [
         `tp @a[tag=${CONFIG.TAGS.CUTSCENE}] ${CONFIG.COORDS.SPAWN_POINT}`,
@@ -114,7 +116,8 @@ const COMMANDS = {
         `tag @a remove ${CONFIG.TAGS.CUTSCENE}`,
         `fill ${CONFIG.COORDS.AIR_FILL_AREA} air`,
         `event entity @e[type=${CONFIG.IDS.DOOR}] "door_0_event"`,
-        `clear @a ${CONFIG.IDS.SKIP_ITEM}`
+        `clear @a ${CONFIG.IDS.SKIP_ITEM}`,
+        `replaceitem entity @a slot.inventory 8 ${CONFIG.IDS.DOSSIER_ITEM} 1 0 {"minecraft:item_lock": {"mode": "lock_in_inventory"}}`
     ]
 };
 
@@ -211,6 +214,7 @@ world.afterEvents.playerInteractWithEntity.subscribe(({ player, target }) => {
         dimension.runCommand(`tp @a ${CONFIG.COORDS.SPAWN_POINT}`);
         dimension.runCommand(`fill ${CONFIG.COORDS.AIR_FILL_AREA} air`);
         dimension.runCommand(`event entity @e[type=${CONFIG.IDS.DOOR}] "door_0_event"`);
+        dimension.runCommand(`replaceitem entity @a slot.inventory 8 ${CONFIG.IDS.DOSSIER_ITEM} 1 0 {"minecraft:item_lock": {"mode": "lock_in_inventory"}}`);
 
         world.setDynamicProperty("in_menu", false);
         decidePasswords();
