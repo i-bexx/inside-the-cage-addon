@@ -3,6 +3,7 @@ import { system } from "@minecraft/server";
 import { sleep } from "../utils";
 import { resetPlayerDynamicPropertyData, resetPlayerProperties, commandsToResetPlayerData, clearPlayerMaps, setPlayerMaps, stopFunctionsInMaps } from "../resetStats";
 import { checkVoteOnPlayerDeath } from "../voteManager";
+import { closeDossier } from "../dossierController";
 
 // ==========================================
 // CONFIGURATION
@@ -48,7 +49,8 @@ export async function game_over(player) {
     resetPlayerDynamicPropertyData(player);
     resetPlayerProperties(player);
 
-    for (const cmd of Object.values(CONFIG.COMMANDS)) await player.runCommand(cmd);
+    for (const cmd of Object.values(CONFIG.COMMANDS)) player.runCommand(cmd);
+    await closeDossier(player);
     const soundLoop = staticSoundLoop(player);
 
     player.triggerEvent(CONFIG.EVENTS.STATIC);

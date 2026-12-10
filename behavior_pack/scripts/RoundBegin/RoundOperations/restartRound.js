@@ -2,6 +2,7 @@ import { world } from "@minecraft/server";
 
 import { stopFunctionsInMaps, clearPlayerMaps, setPlayerMaps, resetPlayerDynamicPropertyData, resetPlayerProperties, commandsToResetPlayerData } from "../../resetStats";
 import { startFunction, getSessionPlayers } from "../../gameStarter";
+import { closeDossier } from "../../dossierController";
 import { ROUND_STATE_MAP } from "../../gameStats";
 import { sleep } from "../../utils";
 
@@ -38,6 +39,7 @@ export async function restartRound() {
       resetPlayerDynamicPropertyData(player);
       resetPlayerProperties(player);
 
+      await closeDossier(player);
       player.addTag("waiting_for_start");
   }
 

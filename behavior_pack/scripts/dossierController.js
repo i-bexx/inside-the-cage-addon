@@ -1,5 +1,5 @@
 import { world, system } from "@minecraft/server";
-import { EasingType, InputPermissionCategory, HudVisibility, HudElement } from "@minecraft/server";
+import { EasingType, InputPermissionCategory, HudVisibility, HudElement, InputButton, ButtonState } from "@minecraft/server";
 import { getSoulsFreedObjective, getValueParticipant, getObjectiveScore } from "./scoreboards";
 import { slowUiTick } from "./UI/slowUiTick";
 
@@ -290,10 +290,12 @@ async function openDossier(player) {
     }
 }
 
-async function closeDossier(player) {
+export async function closeDossier(player) {
+    if (!activeSessions.has(player.id)) return;
+
     player.setProperty("ibexx_itc:is_dossier_open", false);
-    const session = activeSessions.get(player?.id);
-    activeSessions.delete(player?.id);
+    const session = activeSessions.get(player.id);
+    activeSessions.delete(player.id);
 
     if (session && isEntityValid(player))
         player.setDynamicProperty(LAST_PAGE_DYNAMIC_PROP, session.page);
@@ -476,6 +478,15 @@ system.runInterval(() => {
         catch { closeDossier(player); }
     }
 }, 1);
+
+world.afterEvents.entityHurt.subscribe((event) => closeDossier(event.hurtEntity), { entityTypes: ["minecraft:player"] });
+world.afterEvents.playerButtonInput.subscribe((event) => {
+    if (!activeSessions.has(event.player.id)) return;
+    handleDossierClick(event.player);
+}, {
+    buttons: [ InputButton.Jump ],
+    state: ButtonState.Released
+});
 
 // ============================================================================
 // HELPER FUNCTIONS

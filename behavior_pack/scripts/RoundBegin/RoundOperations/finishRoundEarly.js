@@ -1,6 +1,7 @@
 import { world, BlockVolume } from "@minecraft/server";
 
 import { stopFunctionsInMaps, clearPlayerMaps, setPlayerMaps, resetPlayerDynamicPropertyData, resetPlayerProperties, commandsToResetPlayerData } from "../../resetStats";
+import { closeDossier } from "../../dossierController";
 import { getPlayersInRound, sleep } from "../../utils";
 import { ROUND_STATE_MAP } from "../../gameStats";
 
@@ -37,6 +38,8 @@ export async function finishRoundEarly() {
     commandsToResetPlayerData(player);
     resetPlayerDynamicPropertyData(player);
     resetPlayerProperties(player);
+
+    await closeDossier(player);
   }
 
   await sleep(10);

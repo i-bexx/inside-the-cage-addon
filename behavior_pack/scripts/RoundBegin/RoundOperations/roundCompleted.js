@@ -7,6 +7,7 @@ import { slowUiTick } from "../../UI/slowUiTick";
 import { playerCurtainMap } from "../../UI/fastUiTick";
 import { resetPlayerDynamicPropertyData, resetPlayerProperties, clearPlayerMaps, setPlayerMaps, stopFunctionsInMaps, commandsToResetPlayerData } from "../../resetStats";
 import { resetFunctions, resetMaps, resetWorldDynamicPropertyData, resetEntitiesData } from "../../resetStats";
+import { closeDossier } from "../../dossierController";
 
 export async function roundCompleted() {
   ROUND_STATE_MAP.set("ROUND_COMPLETED", true);
@@ -26,6 +27,7 @@ export async function roundCompleted() {
     resetPlayerDynamicPropertyData(player);
     resetPlayerProperties(player);
 
+    await closeDossier(player);
     slowUiTick(player);
 	}
 
