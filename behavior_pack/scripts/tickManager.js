@@ -112,7 +112,7 @@ export function startCentralTickManager() {
         isGameStarted = (ROUND_STATE_MAP.get("ROUND_STARTED") === true && !ROUND_STATE_MAP.get("ROUND_COMPLETED"));
 
         for (const player of allPlayers) {
-            if (!player.isValid) continue;
+            if (!player?.isValid) continue;
 
             const pId = player.id;
             

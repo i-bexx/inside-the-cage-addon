@@ -24,10 +24,14 @@ const CONFIG = {
 
 export async function finishRoundEarly() {
   const players = getPlayersInRound();
+  for (const player of players) closeDossier(player, true);
+
   ROUND_STATE_MAP.set("ROUND_STARTED", false);
   await sleep(6);
 
   for (const player of players) {
+    if (!player || !player?.isValid) continue;
+
     player.removeTag(CONFIG.REMOVE_TAG);
     player.triggerEvent(CONFIG.CURTAIN_CLOSE);
     player.runCommand(CONFIG.STOPSOUND);
@@ -38,8 +42,6 @@ export async function finishRoundEarly() {
     commandsToResetPlayerData(player);
     resetPlayerDynamicPropertyData(player);
     resetPlayerProperties(player);
-
-    await closeDossier(player);
   }
 
   await sleep(10);

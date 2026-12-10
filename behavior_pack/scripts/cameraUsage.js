@@ -128,7 +128,7 @@ export function cameraUsed(player) {
         player.playSound(CONFIG.SOUNDS.INIT_SOUND);
         
         system.runTimeout(() => {
-            if (!player || !player.isValid) return;
+            if (!player || !player?.isValid) return;
             
             player.triggerEvent(CONFIG.EVENTS.STATIC);
             player.setDynamicProperty(CONFIG.PROPERTIES.INIT_BEFORE_LOCK, false);

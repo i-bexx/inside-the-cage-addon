@@ -20,11 +20,13 @@ const CONFIG = {
 
 export async function restartRound() {
   const players = getSessionPlayers();
+  for (const player of players) closeDossier(player, true);
+
   ROUND_STATE_MAP.set("ROUND_STARTED", false);
   await sleep(6);
   
   for (const player of players) {
-      if (!player || !player.isValid) continue;
+      if (!player || !player?.isValid) continue;
 
       player.removeTag(CONFIG.REMOVE_TAG);
       player.removeTag("in_lobby");
@@ -39,7 +41,6 @@ export async function restartRound() {
       resetPlayerDynamicPropertyData(player);
       resetPlayerProperties(player);
 
-      await closeDossier(player);
       player.addTag("waiting_for_start");
   }
 

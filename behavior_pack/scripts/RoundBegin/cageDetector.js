@@ -21,7 +21,7 @@ export async function openCageDetector(player) {
   player.onScreenDisplay.setActionBar("§eCage Detector: Signal processing...");
 
   const cageInfo = await getCageInfo(player);
-  if (!cageInfo || !player.isValid) return; // Player might get eliminated or left while the signal was processing
+  if (!cageInfo || !player?.isValid) return; // Player might get eliminated or left while the signal was processing
 
   const { direction, cageDistance, deviationInteger, signalImage, elevation, eta } = cageInfo;
 
@@ -44,7 +44,7 @@ export async function openCageDetector(player) {
 
 async function getCageInfo(player) {
   const cageData = await getCage();
-  if (!player.isValid || player.hasTag("eliminated")) return;
+  if (!player?.isValid || player.hasTag("eliminated")) return;
   if (!cageData) return { direction: "None", cageDistance: 0, deviationInteger: 0 };
 
   const deviationInteger = cageData.deviationInteger;

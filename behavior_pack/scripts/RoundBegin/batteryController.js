@@ -53,7 +53,7 @@ const playerIsBatteryCritical = new Map();
 
 
 export function Battery_control(player) {
-    if (!player || !player.isValid) return;
+    if (!player || !player?.isValid) return;
 
     const batteryIsDrainingOfPlayer = player.getDynamicProperty(BATTERY_CONFIG.PROPERTIES.IS_DRAINING);
     const batteryIsFullyDrainedOfPlayer = player.getDynamicProperty(BATTERY_CONFIG.PROPERTIES.IS_FULLY_DRAINED);
@@ -79,7 +79,7 @@ function batteryDrain(player) {
     player.setDynamicProperty(BATTERY_CONFIG.PROPERTIES.IS_DRAINING, true);
 
     let timeoutId = system.runTimeout(() => {
-        if (!player || !player.isValid) return;
+        if (!player || !player?.isValid) return;
 
         let oldBatteryLevel = player.getDynamicProperty(BATTERY_CONFIG.PROPERTIES.LEVEL) ?? BATTERY_CONFIG.LEVELS.DEFAULT;
 
@@ -153,7 +153,7 @@ export function pickupBattery(player, target) {
     setLegsHudItem(player, itemTypeId);
     
     system.runTimeout(() => {
-        if (!player || !player.isValid) return;
+        if (!player || !player?.isValid) return;
         clearLegsHudItem(player, itemTypeId);
     }, BATTERY_CONFIG.TIME.HUD_ANIMATION);
 }
@@ -165,7 +165,7 @@ function decreaseBatteryHud(player, batteryLevel) {
     setLegsHudItem(player, itemTypeId);
 
     system.runTimeout(() => {
-        if (!player || !player.isValid) return;
+        if (!player || !player?.isValid) return;
         clearLegsHudItem(player, itemTypeId);
     }, BATTERY_CONFIG.TIME.HUD_ANIMATION);
 }
@@ -174,7 +174,7 @@ function batteryIsCritical(player) {
     if (playerIsBatteryCritical.has(player.id)) return;
 
     let batteryCriticalId = system.runTimeout(() => {
-        if (!player || !player.isValid) return;
+        if (!player || !player?.isValid) return;
         
         setLegsHudItem(player, BATTERY_CONFIG.ITEMS.PREFIX_CRITICAL);
         playerIsBatteryCritical.delete(player.id);

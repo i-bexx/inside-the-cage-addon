@@ -23,7 +23,7 @@ export function warnPlayerAboutCam() {
 
 function closeCamTimeout(player) {
     const timeout = system.runTimeout(() => {
-        if (!player || !player.isValid) return;
+        if (!player || !player?.isValid) return;
         
         const soulsFreedValue = getObjectiveScore(getSoulsFreedObjective(), getValueParticipant());
         if (soulsFreedValue != 4 && soulsFreedValue != 5) return;

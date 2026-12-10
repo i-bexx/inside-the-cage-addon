@@ -149,7 +149,7 @@ function checkPlayerGameData(player, worldValue, playerValue) {
         }
 
         system.runTimeout(() => {
-            if (player.isValid) {
+            if (player?.isValid) {
                 player.sendMessage(CONFIG.MESSAGES.RESET_WARNING);
                 player.runCommand("playsound ibexx_itc:notification @s");
             }
@@ -186,7 +186,7 @@ async function handleOwnerJoinLogic(player) {
 
     await sleep(320);
 
-    if (player.isValid) {
+    if (player?.isValid) {
         player.setDynamicProperty(CONFIG.DYN_PROPS.MENU_READY, true);
         player.runCommand(`tag @s add ${CONFIG.TAGS.MENU}`);
         

@@ -8,7 +8,7 @@ let cachedNullEntity = undefined;
 let lastCheckTick = 0;
 
 export function getNullEntity() {
-    if (cachedNullEntity && cachedNullEntity.isValid) {
+    if (cachedNullEntity && cachedNullEntity?.isValid) {
         return cachedNullEntity;
     }
 

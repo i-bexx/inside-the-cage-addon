@@ -23,7 +23,7 @@ world.afterEvents.entityLoad.subscribe(({entity}) => {
 });
 
 export function decidePasswords() {
-    if (!firstEntity || !firstEntity.isValid || !secondEntity || !secondEntity.isValid) {
+    if (!firstEntity || !firstEntity?.isValid || !secondEntity || !secondEntity?.isValid) {
         resolvePasswordLabelEntities(world.getDimension("overworld"));
     }
 

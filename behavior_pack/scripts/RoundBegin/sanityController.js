@@ -38,7 +38,7 @@ function playerIsNotLooking(player, sanityValue) {
 	player.setDynamicProperty("notLookingCooldown", true);
 
 	system.runTimeout(() => {
-		if (!player || !player.isValid || !player.hasTag("in_game") || ROUND_STATE_MAP.get("ROUND_COMPLETED")) return;
+		if (!player || !player?.isValid || !player.hasTag("in_game") || ROUND_STATE_MAP.get("ROUND_COMPLETED")) return;
 
 		if (sanityValue != 0) player.runCommand("scoreboard players remove @s Sanity 1");
 		player.setDynamicProperty("notLookingCooldown", false);
@@ -48,7 +48,7 @@ function playerIsLooking(player, sanityValue) {
 	player.setDynamicProperty("lookingCooldown", true);
 
 	system.runTimeout(() => {
-		if (!player || !player.isValid || !player.hasTag("in_game") || ROUND_STATE_MAP.get("ROUND_COMPLETED")) return;
+		if (!player || !player?.isValid || !player.hasTag("in_game") || ROUND_STATE_MAP.get("ROUND_COMPLETED")) return;
 
 		if (sanityValue != 0) player.runCommand("scoreboard players remove @s Sanity 1");
 		player.setDynamicProperty("lookingCooldown", false);

@@ -49,8 +49,9 @@ export async function game_over(player) {
     resetPlayerDynamicPropertyData(player);
     resetPlayerProperties(player);
 
+    closeDossier(player, true);
+
     for (const cmd of Object.values(CONFIG.COMMANDS)) player.runCommand(cmd);
-    await closeDossier(player);
     const soundLoop = staticSoundLoop(player);
 
     player.triggerEvent(CONFIG.EVENTS.STATIC);
@@ -65,7 +66,7 @@ export async function game_over(player) {
     await sleep(400);
 
     system.clearRun(soundLoop);
-    if (!player || !player.isValid) return;
+    if (!player || !player?.isValid) return;
     player.removeTag(CONFIG.TAG_ELIMINATED);
 
     if (player.hasTag("starting_game") || player.hasTag("waiting_for_start") || player.hasTag("in_game")) return;

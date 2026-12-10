@@ -145,7 +145,7 @@ async function collectCoin(player, target) {
 
     await sleep(CONFIG.ANIMATION_DURATION_TICKS);
 
-    if (target.isValid) target.triggerEvent(CONFIG.MAGIC_STRINGS.DISAPPEAR_EVENT);
+    if (target?.isValid) target.triggerEvent(CONFIG.MAGIC_STRINGS.DISAPPEAR_EVENT);
 }
 
 export function stopcoinController() {

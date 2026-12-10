@@ -79,7 +79,6 @@ function updatePage3DIcons(session) {
 
     for (let i = 0; i < session.icons.length; i++) {
         const holder = session.icons[i];
-        if (!isEntityValid(holder.entity)) continue;
 
         const slot = slots[i];
         if (!slot) {
@@ -124,10 +123,8 @@ function spawnIconEntity(session) {
 
 function clearSessionIcons(session) {
     for (const holder of session?.icons ?? []) {
-        if (isEntityValid(holder.entity)) {
-            try { holder.entity.remove(); }
-            catch {  }
-        }
+        try { holder.entity.remove(); }
+        catch {  }
     }
     if (session) session.icons = [];
 }
@@ -137,7 +134,7 @@ function clearSessionIcons(session) {
 // ============================================================================
 
 async function openDossier(player) {
-    if (!isEntityValid(player) || activeSessions.has(player.id)) return;
+    if (!player?.isValid || activeSessions.has(player.id)) return;
 
     const isValidPosture  = player.isOnGround && !player.isSneaking && !player.isFlying && !player.isGliding && !player.isSwimming;
     const isHoldingDossier = player.getComponent("minecraft:equippable").getEquipment("Mainhand").typeId === DOSSIER_ITEM_ID;
@@ -253,7 +250,7 @@ async function openDossier(player) {
         // after is_dossier_open=true has synced to the client.
         await system.waitTicks(1);
 
-        if (activeSessions.get(player.id) !== session || !isEntityValid(player)) return;
+        if (activeSessions.get(player.id) !== session || !player?.isValid) return;
         player.teleport(player.location, {
             rotation: { x: 0, y: 0 },
             keepVelocity: false
@@ -275,14 +272,14 @@ async function openDossier(player) {
         // Tick +2: Mount player onto dossier rideable seat to lock movement & catch sneak dismount
         await system.waitTicks(1);
 
-        if (activeSessions.get(player.id) !== session || !isEntityValid(player) || !isEntityValid(dossierEntity)) return;
+        if (activeSessions.get(player.id) !== session || !player?.isValid || !dossierEntity?.isValid) return;
 
         dossierEntity.getComponent("minecraft:rideable").addRider(player);
     } catch {
         clearSessionIcons(activeSessions.get(player.id));
         activeSessions.delete(player.id);
 
-        if (isEntityValid(dossierEntity)) {
+        if (dossierEntity?.isValid) {
             try { dossierEntity.remove(); }
             catch {  }
         }
@@ -290,27 +287,33 @@ async function openDossier(player) {
     }
 }
 
-export async function closeDossier(player) {
-    if (!activeSessions.has(player.id)) return;
+export async function closeDossier(player, instant = false) {
+    if (!player?.isValid) return;
+
+    const session = activeSessions.get(player.id);
+    if (!session) {
+        if (instant) restorePlayerStateIfNeeded(player);
+        return;
+    }
 
     player.setProperty("ibexx_itc:is_dossier_open", false);
-    const session = activeSessions.get(player.id);
+    player.setDynamicProperty(LAST_PAGE_DYNAMIC_PROP, session.page);
     activeSessions.delete(player.id);
-
-    if (session && isEntityValid(player))
-        player.setDynamicProperty(LAST_PAGE_DYNAMIC_PROP, session.page);
 
     clearSessionIcons(session);
 
-    const dossierEntity = session?.entity;
+    const dossierEntity = session.entity;
 
-    if (isEntityValid(dossierEntity)) {
-        player.clearPropertyOverridesForEntity(dossierEntity);
-        dossierEntity.remove();
-    }
+    player.clearPropertyOverridesForEntity(dossierEntity);
+    dossierEntity.remove();
 
-    if (!isEntityValid(player)) return;
-    if (!session) {
+
+    if (instant) {
+        player.playAnimation("animation.ibexx_itc.dossier.player_scale_up", {
+            players: [ player ],
+            controller: "ibexx_itc.player_scale",
+            blendOutTime: 0
+        });
         restorePlayerStateIfNeeded(player);
         return;
     }
@@ -338,7 +341,7 @@ export async function closeDossier(player) {
 
     await system.waitTicks(Math.round(CLOSE_EASE_SECONDS * 20));
 
-    if (isEntityValid(player) && !activeSessions.has(player.id))
+    if (player?.isValid && !activeSessions.has(player.id))
         restorePlayerStateIfNeeded(player);
 }
 
@@ -384,7 +387,7 @@ function handleDossierClick(player) {
 }
 
 function restorePlayerStateIfNeeded(player) {
-    if (!isEntityValid(player)) return;
+    if (!player?.isValid) return;
 
     const raw = player.getDynamicProperty(PLAYER_SAVED_STATE_DYNAMIC_PROP);
     if (typeof raw !== "string") return;
@@ -439,11 +442,11 @@ system.runInterval(() => {
     for (const [ playerId, session ] of activeSessions) {
         const player = session.player;
 
-        if (!isEntityValid(player)) {
+        if (!player?.isValid) {
             activeSessions.delete(playerId);
             clearSessionIcons(session);
 
-            if (isEntityValid(session.entity)) {
+            if (session.entity?.isValid) {
                 try { session.entity.remove(); }
                 catch {  }
             }
@@ -452,7 +455,7 @@ system.runInterval(() => {
 
         try {
             const isHoldingDossier = player.getComponent("minecraft:equippable").getEquipment("Mainhand").typeId === DOSSIER_ITEM_ID;
-            if (!isEntityValid(session.entity) || !isHoldingDossier || player.isSneaking) {
+            if (!session.entity?.isValid || !isHoldingDossier || player.isSneaking) {
                 closeDossier(player);
                 continue;
             }
@@ -493,11 +496,6 @@ world.afterEvents.playerButtonInput.subscribe((event) => {
 // ============================================================================
 
 function clamp(value, min, max) { return value < min ? min : value > max ? max : value; }
-
-function isEntityValid(entity) {
-    try { return entity?.isValid === true; }
-    catch { return false; }
-}
 
 function getCurrentSoulsFreed() {
     const objective = getSoulsFreedObjective();

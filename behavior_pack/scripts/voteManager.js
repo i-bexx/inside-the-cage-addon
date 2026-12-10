@@ -74,7 +74,7 @@ function startRequest(player, type) {
     confirmPanels[type].show(player).then((response) => {
       const { cancelationReason, canceled, selection } = response;
 
-        if (!player.isValid || !player.hasTag("in_game")) return;
+        if (!player?.isValid || !player.hasTag("in_game")) return;
         if (cancelationReason === FormCancelationReason.UserBusy) return;
         if (canceled) return;
         if (selection == 1) return;
@@ -115,7 +115,7 @@ function handleVote(player, type) {
     confirmPanels[type].show(player).then((response) => {
       const { cancelationReason, canceled, selection } = response;
 
-        if (!player.isValid || !player.hasTag("in_game")) return;
+        if (!player?.isValid || !player.hasTag("in_game")) return;
         if (cancelationReason === FormCancelationReason.UserBusy) return;
         if (canceled) return;
 

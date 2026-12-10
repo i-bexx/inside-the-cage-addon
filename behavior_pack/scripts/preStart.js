@@ -70,7 +70,7 @@ const MENU_STATE = new Proxy({ onNewGame: false, onContinue: false }, {
 
         const entity = (key === "onNewGame") ? MENU_ENTITIES.newGame : MENU_ENTITIES.continue;
         
-        if (entity && entity.isValid) {
+        if (entity && entity?.isValid) {
             value ? (entity.triggerEvent("selected"), dimension.runCommand("playsound ibexx_itc:click_choosing @a")) 
                   : entity.triggerEvent("default");
         }

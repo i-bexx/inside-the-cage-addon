@@ -34,7 +34,7 @@ let listOfPlayersLooking = new Map();
 let listOfPlayersPlayingStatic = new Map();
 
 export function playerLookingControl(player, nullEntity) {
-    if (!nullEntity || !nullEntity.isValid || !player || !player.isValid) return;
+    if (!nullEntity || !nullEntity?.isValid || !player || !player?.isValid) return;
 
     const cache = PlayerCache.get(player.id);
     if (!cache) return;
@@ -83,7 +83,7 @@ export function playerLookingControl(player, nullEntity) {
 }
 
 function handleStaticEffect(player) {
-    if (!player || !player.isValid) return;
+    if (!player || !player?.isValid) return;
 
     const playerStats = getPlayerStats();
     const isUsingCam = PlayerCache.get(player.id)?.camUsing;
@@ -102,7 +102,7 @@ function handleStaticEffect(player) {
 }
 
 export function playerStoppedLooking(player) {
-    if (!player || !player.isValid) return;
+    if (!player || !player?.isValid) return;
 
     // 1. GUARANTEE CLEANUP FIRST
     const staticIntervalId = listOfPlayersPlayingStatic.get(player.id);
@@ -144,7 +144,7 @@ export function playerStoppedLooking(player) {
 }
 
 function playerIsLooking(player, sanity) {
-    if (!player || !player.isValid) return;
+    if (!player || !player?.isValid) return;
 
     listOfPlayersLooking.set(player.id, 1);
     player.setDynamicProperty(DYNAMIC_PROPS.IS_LOOKING, true);
@@ -171,7 +171,7 @@ function playerIsLooking(player, sanity) {
     
     const staticIntervalId = system.runInterval(() => {
         // Validation check is crucial inside the interval
-        if (!player || !player.isValid) {
+        if (!player || !player?.isValid) {
             system.clearRun(staticIntervalId);
             return;
         }
@@ -182,19 +182,19 @@ function playerIsLooking(player, sanity) {
 }
 
 function sanityStable(player) {
-    if (!player || !player.isValid || !player.hasTag("in_game")) return;
+    if (!player || !player?.isValid || !player.hasTag("in_game")) return;
     player.playSound(SOUNDS.STATIC_1, {volume: 0.3});
     player.runCommand("camerashake add @s[tag=in_game] 0.3 8 rotational");
 }
 
 function sanityNormal(player) {
-    if (!player || !player.isValid || !player.hasTag("in_game")) return;
+    if (!player || !player?.isValid || !player.hasTag("in_game")) return;
     player.playSound(SOUNDS.STATIC_2, {volume: 0.3});
     player.runCommand("camerashake add @s[tag=in_game] 0.3 8 rotational");
 }
 
 function sanityPoor(player) {
-    if (!player || !player.isValid || !player.hasTag("in_game")) return;
+    if (!player || !player?.isValid || !player.hasTag("in_game")) return;
     player.playSound(SOUNDS.STATIC_3, {volume: 0.3});
     player.runCommand("camerashake add @s[tag=in_game] 0.3 8 rotational");
 }

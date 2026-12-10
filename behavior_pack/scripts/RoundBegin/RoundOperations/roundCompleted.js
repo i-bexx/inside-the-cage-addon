@@ -15,6 +15,7 @@ export async function roundCompleted() {
 
   for (const player of players) {
     cameraDeactivated(player, true);
+    closeDossier(player, true);
 
     player.runCommand("clear @s");
 		player.runCommand("inputpermission set @s movement disabled");
@@ -27,7 +28,6 @@ export async function roundCompleted() {
     resetPlayerDynamicPropertyData(player);
     resetPlayerProperties(player);
 
-    await closeDossier(player);
     slowUiTick(player);
 	}
 
@@ -41,13 +41,13 @@ export async function roundCompleted() {
   await sleep(40);
 
   players.forEach(player => {
-    if (player.isValid) player.teleport({x: -186, y: 53, z: -82});
+    if (player?.isValid) player.teleport({x: -186, y: 53, z: -82});
   });
 
   await sleep(40);
 
   players.forEach(player => {
-    if (player.isValid) {
+    if (player?.isValid) {
       playerCurtainMap.delete(player.id);
       player.triggerEvent("round_completed_dialog_event");
     }
@@ -56,7 +56,7 @@ export async function roundCompleted() {
   await sleep(400);
 
   players.forEach(player => {
-    if (player.isValid) commandsToResetPlayerData(player);
+    if (player?.isValid) commandsToResetPlayerData(player);
   });
 
   ROUND_STATE_MAP.set("ROUND_COMPLETED", false);

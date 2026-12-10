@@ -33,7 +33,7 @@ function playAmbiance() {
         const players = getPlayersInRound();
 
         for (const player of players)
-            if (player.isValid)
+            if (player?.isValid)
                 player.playSound("ibexx_itc:ambiance");
         
         timeoutId = undefined;
