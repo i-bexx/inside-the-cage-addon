@@ -10,7 +10,7 @@
 		"description": "Created by i-bexx\nhttps://github.com/i-bexx",
 		"min_engine_version": [
 			1,
-			20,
+			26,
 			70
 		],
 		"uuid": "0031ebb9-afc5-42d8-a7e5-b8475abf77ee",
