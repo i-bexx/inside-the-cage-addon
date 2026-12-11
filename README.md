@@ -115,11 +115,11 @@ Custom two-handed first-person animations replacing vanilla's single arm, paired
 ### 1. Custom UI Using Server Forms, Titles & JSON UI
 - **Rendering Button Text as Dialogue:** Repurposed `form_buttons` so `conversation_text_panel` renders only `#form_button_text` as plain dialogue labels instead of clickable buttons (filtering out `Next`/`Ok` and using `collection_index: 2` for question text), while `collection_index: 0` and `1` render as actual choice buttons.
 - **Switching Panels with Bindings:** Used `#form_text` view bindings to toggle the right panel for each stage (`conversation_start`, `question_part`, `farewell_part`).
-- **Animations & Controller Support:** Added slide and fade animations (`random_peep_anims.json`) and set `$default_focus_precedence` so gamepad navigation works smoothly.
+- **Animations & Controller Support:** Added slide and fade animations ([`random_peep_anims.json`](./resource_pack/ui/server_form_panels/action_form/random_peep/random_peep_anims.json)) and set `$default_focus_precedence` so gamepad navigation works smoothly.
 - **Custom Toast Popups:** Repurposed vanilla recipe toast notifications using `resolve_sibling_scope` to trigger custom alerts (like *"Coin Bag is Full"*).
-- **Slot Hover Animations:** Replaced vanilla `common.container_slot_button_prototype` (`ui_common.json`) with `gray_slot_button` so each hovered item scales up smoothly.
-- **Multiple HUD Elements via One Title/Subtitle:** Packs crosshair/hitmarker, compass, stamina, and curtain states into `#hud_subtitle_text_string` (`fastUiTick.js`) and sanity/notifications into `#hud_title_text_string` (`slowUiTick.js`), only calling `setTitle` when something changes (`renderUi.js`).
-- **Spawning UI Elements (`#collection_length`):** Uses `collection_panel` factories (`hud_crosshair_overlay.json`, `round_complete_curtain.json`) that switch `#collection_length` from `0` to `1` to create the hitmarker and round-complete curtain so their animations play cleanly.
+- **Slot Hover Animations:** Replaced vanilla `common.container_slot_button_prototype` ([`ui_common.json`](./resource_pack/ui/ui_common.json)) with `gray_slot_button` so each hovered item scales up smoothly.
+- **Multiple HUD Elements via One Title/Subtitle:** Packs crosshair/hitmarker, compass, stamina, and curtain states into `#hud_subtitle_text_string` ([`fastUiTick.js`](./behavior_pack/scripts/UI/fastUiTick.js)) and sanity/notifications into `#hud_title_text_string` ([`slowUiTick.js`](./behavior_pack/scripts/UI/slowUiTick.js)), only calling `setTitle` when something changes ([`renderUi.js`](./behavior_pack/scripts/UI/renderUi.js)).
+- **Spawning UI Elements (`#collection_length`):** Uses `collection_panel` factories ([`hud_crosshair_overlay.json`](./resource_pack/ui/hud_crosshair_overlay.json), [`round_complete_curtain.json`](./resource_pack/ui/main_screen/round_complete_curtain.json)) that switch `#collection_length` from `0` to `1` to create the hitmarker and round-complete curtain so their animations play cleanly.
 
 ### 2. 3D Math & Line-of-Sight Detection (Script API)
 - **Cage Detector Math:** Calculates 3D distance, height difference (ΔY), compass direction, and walking ETA live in the UI.
@@ -129,12 +129,14 @@ Custom two-handed first-person animations replacing vanilla's single arm, paired
 - **Instant Visual Feedback:** Uses `client_sync: true` entity properties (`ibexx_itc:is_shooting`, `ibexx_itc:has_slowness`) so when server scripts or entity events update a property, client animations and Molang queries react right away.
 - **Event-Based States:** Switches entity behaviors and effects cleanly with component groups and events (`normal_movement_event`, `curtain_close_event`, `static_low_sanity_event`).
 
-### 4. Saving Data & Multiplayer Safety
-- **Saved Progress:** Uses Bedrock `DynamicProperties` to save NPC dialogue choices (`isHealed`, `conversationIsConcluded`) and world state.
-- **Per-Player State & Cleanup:** Keeps each player's state separated in `Map`s by player ID and clears their data/timers when they disconnect so memory doesn't leak in long sessions.
+### 4. Round Lifecycle, Resets & Multiplayer Safety
+- **Lobby & Round Transitions:** Tracks players entering the waiting room (up to 3 players), runs the start countdown, and locks the door with barriers once a match begins ([`gameStarter.js`](./behavior_pack/scripts/gameStarter.js)).
+- **Clean Resets:** Handles normal round endings ([`roundCompleted.js`](./behavior_pack/scripts/RoundBegin/RoundOperations/roundCompleted.js)), mid-round restarts ([`restartRound.js`](./behavior_pack/scripts/RoundBegin/RoundOperations/restartRound.js)), and early exits ([`finishRoundEarly.js`](./behavior_pack/scripts/RoundBegin/RoundOperations/finishRoundEarly.js)) by stopping active game functions, despawning cages/coins/ghosts, and resetting player and world state ([`resetStats.js`](./behavior_pack/scripts/resetStats.js)).
+- **Join & Leave Cleanup:** Sends joining players to the menu or lobby depending on world state ([`playerJoin.js`](./behavior_pack/scripts/Player/playerJoin.js)), and when someone leaves, updates active votes, cancels their timers, and removes their entries from `Map`s and `PlayerCache` so nothing leaks ([`playerLeave.js`](./behavior_pack/scripts/Player/playerLeave.js)).
+- **Saved Progress:** Uses Bedrock `DynamicProperties` to save NPC dialogue choices and world state.
 
 ### 5. Live Debugging
-- **VS Code Debugger:** Configured `.vscode/launch.json` (`minecraft-js`) for live breakpoints, call stacks, and variable inspection while the game is running.
+- **VS Code Debugger:** Configured [`.vscode/launch.json`](./.vscode/launch.json) (`minecraft-js`) for live breakpoints, call stacks, and variable inspection while the game is running.
 
 ---
 
