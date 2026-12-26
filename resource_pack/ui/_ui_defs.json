@@ -48,6 +48,8 @@
     "ui/navigation/compass/compass_frame.json",
 
     "ui/navigation/coordinates/coordinates.json",
-    "ui/navigation/coordinates/coordinates_animation.json"
+    "ui/navigation/coordinates/coordinates_animation.json",
+
+    "ui/navigation/minimap/minimap.json"
   ]
 }

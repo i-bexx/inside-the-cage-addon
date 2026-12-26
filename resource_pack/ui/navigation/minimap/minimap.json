@@ -1,0 +1,98 @@
+{
+  "namespace": "minimap",
+
+  "minimap_host": {
+    "type": "panel",
+    "size": [ "98%", "98%" ],
+    "property_bag": {
+      "#show_minimap": 0
+    },
+    "bindings": [
+      {
+        "binding_name": "#hud_subtitle_text_string",
+        "binding_condition": "always"
+      },
+      {
+        "binding_type": "view",
+        "binding_condition": "always",
+        "source_property_name": "(((%.61s * #hud_subtitle_text_string - (%.59s * #hud_subtitle_text_string)) = 'y_') * 1)",
+        "target_property_name": "#show_minimap"
+      }
+    ],
+    "controls": [
+      {
+        "minimap_container": {
+          "type": "collection_panel",
+          "size": [ "100%", "100%" ],
+          "factory": {
+            "name": "minimap_factory",
+            "control_name": "minimap.minimap_layers"
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "binding_condition": "always",
+              "source_control_name": "minimap_host",
+              "source_property_name": "#show_minimap",
+              "target_property_name": "#collection_length"
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  "minimap_layers": {
+    "type": "panel",
+    "size": [ "100%", "100%" ],
+    "anchor_from": "center",
+    "anchor_to": "center",
+    "clips_children": true,
+    "controls": [
+      {
+        "coverage@minimap.minimap_label_template": {
+          "layer": 2,
+          "font_scale_factor": 0.24,
+          "offset": [ "0.29px", 0 ]
+        }
+      },
+      {
+        "surface@minimap.minimap_label_template": {
+          "layer": 3,
+          "font_scale_factor": 0.24
+        }
+      },
+      {
+        "players@minimap.minimap_label_template": {
+          "layer": 5,
+          "font_scale_factor": 0.68,
+          "$text_slice": "(%.7905s * #hud_subtitle_text_string - (%.7022s * #hud_subtitle_text_string))"
+        }
+      }
+    ]
+  },
+
+  "minimap_label_template": {
+    "type": "label",
+    "text": "#text",
+    "localize": false,
+    "shadow": false,
+    "text_alignment": "center",
+    "anchor_from": "center",
+    "anchor_to": "center",
+    "offset": [ 0, 0 ],
+    "$text_slice|default": "(%.7021s * #hud_subtitle_text_string - (%.62s * #hud_subtitle_text_string))",
+    "bindings": [
+      {
+        "binding_name": "#hud_subtitle_text_string",
+        "binding_condition": "always"
+      },
+      {
+        "binding_type": "view",
+        "binding_condition": "always",
+        "source_property_name": "$text_slice",
+        "target_property_name": "#text"
+      }
+    ]
+  }
+}

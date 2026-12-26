@@ -23,7 +23,24 @@
           "size": [5, 0]
         }
       },
-      { "dynamic_compass@compass.dynamic_compass": {} }
+      {
+        "panel": {
+          "type": "panel",
+          "size": [ "100%y", "30%" ],
+          "controls": [
+            {
+              "dynamic_compass@compass.dynamic_compass": {
+                "layer": 27
+              }
+            },
+            {
+              "minimap_host@minimap.minimap_host": {
+                "layer": 21
+              }
+            }
+          ]
+        }
+      }
     ]
   }
 }
