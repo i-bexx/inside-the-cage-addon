@@ -1,6 +1,7 @@
 import { system } from "@minecraft/server";
 import { PlayerCache } from "../Player/playerCache";
 import { renderUnifiedUi } from "./renderUi";
+import { getMinimapString } from "./Minimap/minimapController";
 
 const playerCompassStates = new Map();
 export const playerCurtainMap = new Map();
@@ -41,6 +42,9 @@ export function fastUiTick(player, playerState) {
     // Round complete state
     if (playerCurtainMap.has(player.id)) uiString += "\nround_completed_x";
     else uiString += "\nround_completed_y";
+
+    // Minimap state
+    uiString += getMinimapString(player);
 
     const cache = PlayerCache.get(player.id);
     if (cache) {

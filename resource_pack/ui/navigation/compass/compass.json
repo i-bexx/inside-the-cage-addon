@@ -6,7 +6,11 @@
     "size": [ "100%", "100%" ],
     "controls": [
       { "compass_frame_p@compass_frame_panel.compass_frame_p": {} },
-      { "compass_direction_p@compass_direction_panel.compass_direction_p": {} }
+      {
+        "compass_direction_p@compass_direction_panel.compass_direction_p": {
+          "layer": 8
+        }
+      }
     ]
   }
 }

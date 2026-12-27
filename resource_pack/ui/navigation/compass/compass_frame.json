@@ -11,10 +11,12 @@
 
   "compass_frame": {
     "type": "image",
+    "layer": 7,
     "texture": "textures/ui/compass/compass_frame"
   },
   "compass_background": {
     "type": "image",
+    "layer": 0,
     "texture": "textures/ui/compass/compass_bg"
   }
 }

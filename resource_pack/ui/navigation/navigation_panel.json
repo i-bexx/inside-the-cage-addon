@@ -26,11 +26,11 @@
       {
         "panel": {
           "type": "panel",
-          "size": [ "100%y", "30%" ],
+          "size": [ "100%y", 120 ],
           "controls": [
             {
               "dynamic_compass@compass.dynamic_compass": {
-                "layer": 27
+                "layer": 20
               }
             },
             {

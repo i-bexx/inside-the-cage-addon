@@ -38,6 +38,8 @@ import { ROUND_STATE_MAP } from "./gameStats";
 import { checkIfPositionClear } from "./gameStarter";
 import { getTeleportCooldown } from "./teleporter";
 import { getCompassStates, playerCurtainMap } from "./UI/fastUiTick";
+import { playerMinimapVisibleMap } from "./RoundBegin/soulController";
+import { clearMinimapData, clearAllMinimapData } from "./UI/Minimap/minimapController";
 
 import { PlayerCache } from "./Player/playerCache";
 
@@ -192,6 +194,8 @@ export function clearPlayerMaps(playerId) {
   getCloseCamTimeout().delete(playerId);
 
   playerCurtainMap.delete(playerId);
+  playerMinimapVisibleMap.delete(playerId);
+  clearMinimapData(playerId);
 }
 
 export function setPlayerMaps(playerId) {
@@ -299,4 +303,6 @@ export function resetMaps() {
 
   playerResetStaminaCooldownMap().clear(); //staminaController
   getSanityLowStaticEventMap().clear();
+  playerMinimapVisibleMap.clear();
+  clearAllMinimapData();
 }

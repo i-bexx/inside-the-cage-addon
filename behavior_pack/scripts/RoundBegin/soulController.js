@@ -12,6 +12,8 @@ import { updateGlobalUi } from "../UI/globalUi";
 
 import { stopTeleportNull } from "./Null/nullTeleport";
 
+export const playerMinimapVisibleMap = new Map();
+
 
 export function soulsAmountCheck(soulsFreedValue) {
 	const isSoulsFreedValueSufficient = [4, 5].includes(soulsFreedValue) && !world.getDynamicProperty("nowPlayersWillGetNoSignalWhenUseCam");
@@ -80,6 +82,7 @@ async function soulsFreedValueExceeded(players) {
 		player.runCommand("fog @s remove in_round_crimson_fog");
 		
 		cameraUsed(player);
+		playerMinimapVisibleMap.set(player.id, false);
   }
 
 	world.scoreboard.getObjective("show_position").setScore(getValueParticipant(), 0);
