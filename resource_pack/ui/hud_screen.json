@@ -44,14 +44,33 @@
     "anchor_from": "bottom_left",
     "anchor_to": "bottom_left",
     "controls": [
-      { "mini_player_container@mini_player.mini_player_container": {} },
       {
-        "padding": {
+        "top_padding": {
           "type": "panel",
-          "size": [ "100%", 10 ]
+          "size": [ "100%", 6 ]
         }
       },
       { "souls_freed_counter_container@souls_freed_counter.souls_freed_counter_container": {} },
+      {
+        "padding": {
+          "type": "panel",
+          "size": [ "100%", 6 ]
+        }
+      },
+      {
+        "sanity_container": {
+          "type": "panel",
+          "size": [ "100%", "100%c" ],
+          "controls": [
+            {
+              "sanity_screen@sanity.sanity_screen": {
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle"
+              }
+            }
+          ]
+        }
+      },
       {
         "padding": {
           "type": "panel",
@@ -319,6 +338,11 @@
                   "@hud.screen_middle_left_stack": {
                     "layer": 30
                   } 
+                },
+                {
+                  "@mini_player.mini_player_container": {
+                    "layer": 35
+                  }
                 },
                 {
                   "@notification.notification_text": {

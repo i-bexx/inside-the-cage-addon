@@ -16,8 +16,7 @@
     "ui/main_screen/souls_freed_counter.json",
     "ui/main_screen/round_complete_curtain.json",
 
-    "ui/main_screen/sanity/sanity.json",
-    "ui/main_screen/sanity/sanity_frame.json",
+    "ui/main_screen/sanity.json",
 
     "ui/main_screen/stamina/stamina_bar.json",
     "ui/main_screen/stamina/stamina_bar_anims.json",

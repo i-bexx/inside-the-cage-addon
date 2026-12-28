@@ -3,42 +3,22 @@
 
   "mini_player_container": {
     "type": "panel",
-    "size": [ "100%y", "20%" ],
-    "controls": [
+    "size": "$size",
+    "anchor_from": "bottom_middle",
+    "anchor_to": "bottom_right",
+    "$hotbar_left_offset|default": [ -96, -3 ],
+    "$size|default": [ 70, 70 ],
+    "offset": "$hotbar_left_offset",
+    "variables": [
       {
-        "mini_player_stack@mini_player.mini_player_stack": {}
+        "requires": "($pocket_edition)",
+        "$size": [ 58, 58 ],
+        "$hotbar_left_offset": [ -106, -3 ]
       }
-    ]
-  },
-
-  "mini_player_stack": {
-    "type": "stack_panel",
-    "orientation": "horizontal",
-    "size": [ "100%", "100%" ],
-    "anchor_from": "top_left",
-    "anchor_to": "top_left",
-    "offset": [ 5, 5 ],
+    ],
     "controls": [
-      { "mini_player_panel@mini_player.mini_player_panel": {} },
       {
-        "space": {
-          "type": "panel",
-          "size": [ 5, 0 ]
-        }
-      },
-      {
-        "sanity_panel": {
-          "type": "panel",
-          "size": ["100%c", "100%"],
-          "controls": [
-            {
-              "sanity_screen@sanity_information_text.sanity_screen": {
-                "anchor_from": "top_middle",
-                "anchor_to": "top_middle"
-              }
-            }
-          ]
-        }
+        "mini_player_panel@mini_player.mini_player_panel": {}
       }
     ]
   },
@@ -53,9 +33,15 @@
         "mini_player_background@mini_player.mini_player_background": {}
       },
       {
-        "sanity_frame@sanity_detailed.sanity_detailed_screen": {}
+        "mini_player_frame@mini_player.mini_player_frame": {}
       }
     ]
+  },
+
+  "mini_player_frame": {
+    "type": "image",
+    "texture": "textures/ui/mini_player/frame",
+    "size": ["100%", "100%"]
   },
 
   "mini_player_background": {
