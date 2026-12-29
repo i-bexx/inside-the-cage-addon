@@ -4,9 +4,16 @@
   "coin_panel": {
     "type": "panel",
     "size": ["100%c", "100%c"],
-    "anchor_from": "bottom_right",
-    "anchor_to": "bottom_right",
-    "offset": [-10, -5],
+    "anchor_from": "bottom_middle",
+    "anchor_to": "bottom_left",
+    "$hotbar_right_offset|default": [ 96, -1.5 ],
+    "offset": "$hotbar_right_offset",
+    "variables": [
+      {
+        "requires": "($pocket_edition)",
+        "$hotbar_right_offset": [ 106, -1.5 ]
+      }
+    ],
     "controls": [
       { "coin_background@coin.coin_background": {} }
     ]
@@ -14,23 +21,20 @@
 
   "coin_background": {
     "type": "image",
-    "min_size": ["20px", "5px"],
-    "size": ["100%c + 20px", "100%c + 5px"],
+    "size": ["100%c + 16px", 18],
     "texture": "textures/ui/hud_tip_text_background",
     "alpha": 0.6,
     "controls": [
-      {
-        "coin_box@coin.coin_box": {
-          "offset": [0, 5]
-        }
-      }
+      { "coin_box@coin.coin_box": {} }
     ]
   },
 
   "coin_box": {
     "type": "stack_panel",
-    "size": ["100%c", "20px"],
     "orientation": "horizontal",
+    "size": ["100%c", 10],
+    "anchor_from": "center",
+    "anchor_to": "center",
     "controls": [
       { "coin_image@coin.coin_image": {} },
       {
@@ -48,10 +52,19 @@
     "size": ["10px", "10px"],
     "texture": "textures/ui/coin"
   },
-  "coin_text@hud.progress_text_label": {
+
+  "coin_text": {
     "type": "label",
+    "text": "#level_number",
     "anchor_from": "center",
     "anchor_to": "center",
-    "color": [1.0, 1.0, 1.0]
+    "color": [ 1.0, 1.0, 1.0 ],
+    "shadow": true,
+    "bindings": [
+      {
+        "binding_type": "global",
+        "binding_name": "#level_number"
+      }
+    ]
   }
 }

@@ -164,15 +164,7 @@
   },
 
   "progress_text_label": {
-    "modifications": [
-      {
-        "array_name": "bindings",
-        "operation": "remove",
-        "where": {
-          "binding_name": "#level_number_visible"
-        }
-      }
-    ]
+    "size": [ 0, 0 ]
   },
 
   //Classic PC UI

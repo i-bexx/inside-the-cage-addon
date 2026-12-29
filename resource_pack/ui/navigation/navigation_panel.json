@@ -12,9 +12,17 @@
   "navigation_panel_child": {
     "type": "stack_panel",
     "orientation": "horizontal",
-    "anchor_from": "top_right",
-    "anchor_to": "top_right",
-    "offset": [-10, 5],
+    "$nav_size|default": [ "100%c", 120 ],
+    "variables": [
+      {
+        "requires": "($pocket_edition)",
+        "$nav_size": [ "100%c", 72 ]
+      }
+    ],
+    "size": "$nav_size",
+    "anchor_from": "bottom_right",
+    "anchor_to": "bottom_right",
+    "offset": [-10, -5],
     "controls": [
       { "coordinates_panel@coordinates.coordinates_panel": {} },
       {
@@ -26,7 +34,7 @@
       {
         "panel": {
           "type": "panel",
-          "size": [ "100%y", 120 ],
+          "size": [ "100%y", "100%" ],
           "controls": [
             {
               "dynamic_compass@compass.dynamic_compass": {
