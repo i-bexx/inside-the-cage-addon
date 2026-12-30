@@ -37,10 +37,63 @@ function sampleSurfaceBlock(dimension, x, z) {
     }
     if (!block) return null;
 
-    if (/:(snow_layer|carpet|moss_carpet|vine|glow_lichen)$/.test(block.typeId)) {
+    // Bedrock's getTopmostBlock skips liquids (water/lava) and returns the solid riverbed/floor underneath
+    const above = dimension.getBlock({ x, y: block.y + 1, z });
+    if (above && (above.isLiquid || /water|lava|kelp|seagrass|bubble_column/.test(above.typeId))) {
+        const high = Math.min(319, Math.max(block.y + 32, 66));
+        let liquidHit = dimension.getBlockFromRay(
+            { x: x + 0.5, y: high + 0.5, z: z + 0.5 },
+            { x: 0, y: -1, z: 0 },
+            { maxDistance: high - block.y, includeLiquidBlocks: true, includePassableBlocks: true }
+        )?.block;
+
+        if (liquidHit && /:(barrier|light_block)/.test(liquidHit.typeId) && liquidHit.y > block.y + 1) {
+            liquidHit = dimension.getBlockFromRay(
+                { x: x + 0.5, y: liquidHit.y - 0.5, z: z + 0.5 },
+                { x: 0, y: -1, z: 0 },
+                { maxDistance: liquidHit.y - 1 - block.y, includeLiquidBlocks: true, includePassableBlocks: true }
+            )?.block;
+        }
+
+        if (liquidHit && (liquidHit.isLiquid || /water|lava|kelp|seagrass|bubble_column|leaves/.test(liquidHit.typeId))) {
+            return liquidHit;
+        }
+        return above;
+    }
+
+    if (block.isWaterlogged) {
+        return block;
+    }
+
+    if (/:(snow_layer|carpet|moss_carpet|pale_moss_carpet|vine|glow_lichen)$/.test(block.typeId)) {
         const under = dimension.getBlock({ x, y: block.y - 1, z });
         if (under && !under.isAir) block = under;
     }
+
+    // Bedrock's getTopmostBlock also skips transparent leaves; raycast downward to catch tree canopies
+    if (/:(grass|short_grass|tall_grass|fern|dirt|coarse_dirt|rooted_dirt|dirt_path|grass_path|podzol|mud|mycelium|moss_block|pale_moss_block|sand)|_log$|_wood$/.test(block.typeId)) {
+        const high = Math.min(319, block.y + 32);
+        if (high > block.y + 1) {
+            let hit = dimension.getBlockFromRay(
+                { x: x + 0.5, y: high + 0.5, z: z + 0.5 },
+                { x: 0, y: -1, z: 0 },
+                { maxDistance: high - block.y, includeLiquidBlocks: false, includePassableBlocks: true }
+            )?.block;
+
+            if (hit && /:(barrier|light_block)/.test(hit.typeId) && hit.y > block.y + 1) {
+                hit = dimension.getBlockFromRay(
+                    { x: x + 0.5, y: hit.y - 0.5, z: z + 0.5 },
+                    { x: 0, y: -1, z: 0 },
+                    { maxDistance: hit.y - 1 - block.y, includeLiquidBlocks: false, includePassableBlocks: true }
+                )?.block;
+            }
+
+            if (hit && /leaves/.test(hit.typeId)) {
+                return hit;
+            }
+        }
+    }
+
     return block;
 }
 
@@ -49,9 +102,9 @@ function sampleColumn(dimension, x, py, z) {
         const block = sampleSurfaceBlock(dimension, x, z);
         if (!block) return { mat: MAT_VOID, y: py };
 
-        if (/water|kelp|seagrass|bubble_column/.test(block.typeId)) {
+        if (block.isWaterlogged || /water|kelp|seagrass|bubble_column/.test(block.typeId)) {
             const deepCheck = dimension.getBlock({ x, y: block.y - 4, z });
-            const isDeep = deepCheck && /water|kelp|seagrass|bubble_column/.test(deepCheck.typeId);
+            const isDeep = deepCheck && (deepCheck.isWaterlogged || /water|kelp|seagrass|bubble_column/.test(deepCheck.typeId));
             return { mat: isDeep ? MAT_DEEP_WATER : MAT_WATER, y: block.y };
         }
 

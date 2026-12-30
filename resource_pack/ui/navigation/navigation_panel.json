@@ -11,12 +11,12 @@
 
   "navigation_panel_child": {
     "type": "stack_panel",
-    "orientation": "horizontal",
-    "$nav_size|default": [ "100%c", 120 ],
+    "orientation": "vertical",
+    "$nav_size|default": [ 120, "100%c" ],
     "variables": [
       {
         "requires": "($pocket_edition)",
-        "$nav_size": [ "100%c", 72 ]
+        "$nav_size": [ 72, "100%c" ]
       }
     ],
     "size": "$nav_size",
@@ -28,13 +28,13 @@
       {
         "space": {
           "type": "panel",
-          "size": [5, 0]
+          "size": [0, 4]
         }
       },
       {
         "panel": {
           "type": "panel",
-          "size": [ "100%y", "100%" ],
+          "size": [ "100%", "100%x" ],
           "controls": [
             {
               "dynamic_compass@compass.dynamic_compass": {

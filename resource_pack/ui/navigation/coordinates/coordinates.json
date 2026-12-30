@@ -3,7 +3,7 @@
 
   "coordinates_panel": {
     "type": "panel",
-    "size": [ "100%c", "100%" ],
+    "size": [ "100%", "100%c" ],
     "controls": [
       { "math_core@coordinates.math_core": {} },
       { "coordinates_text@coordinates.coordinates_text": {} },
