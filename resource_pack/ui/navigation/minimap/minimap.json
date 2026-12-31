@@ -5,7 +5,8 @@
     "type": "panel",
     "size": [ "100%", "100%" ],
     "property_bag": {
-      "#show_minimap": 0
+      "#show_minimap": 0,
+      "#show_signal_lost": 0
     },
     "bindings": [
       {
@@ -17,6 +18,12 @@
         "binding_condition": "always",
         "source_property_name": "(((%.61s * #hud_subtitle_text_string - (%.59s * #hud_subtitle_text_string)) = 'y_') * 1)",
         "target_property_name": "#show_minimap"
+      },
+      {
+        "binding_type": "view",
+        "binding_condition": "always",
+        "source_property_name": "(((%.61s * #hud_subtitle_text_string - (%.59s * #hud_subtitle_text_string)) = 'x_') * 1)",
+        "target_property_name": "#show_signal_lost"
       }
     ],
     "controls": [
@@ -34,6 +41,25 @@
               "binding_condition": "always",
               "source_control_name": "minimap_host",
               "source_property_name": "#show_minimap",
+              "target_property_name": "#collection_length"
+            }
+          ]
+        }
+      },
+      {
+        "minimap_signal_lost_container": {
+          "type": "collection_panel",
+          "size": [ "100%", "100%" ],
+          "factory": {
+            "name": "minimap_signal_lost_factory",
+            "control_name": "minimap.minimap_signal_lost"
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "binding_condition": "always",
+              "source_control_name": "minimap_host",
+              "source_property_name": "#show_signal_lost",
               "target_property_name": "#collection_length"
             }
           ]
@@ -108,5 +134,37 @@
         "target_property_name": "#text"
       }
     ]
+  },
+
+  "minimap_signal_lost": {
+    "type": "panel",
+    "size": [ "92%", "92%" ],
+    "anchor_from": "center",
+    "anchor_to": "center",
+    "clips_children": true,
+    "controls": [
+      {
+        "static_noise": {
+          "type": "image",
+          "layer": 3,
+          "texture": "textures/ui/minimap/static_noise",
+          "size": [ "100%", "100%" ],
+          "uv_size": [ 64, 64 ],
+          "uv": "@minimap.static_noise_anim",
+          "disable_anim_fast_forward": true,
+          "alpha": 0.85
+        }
+      }
+    ]
+  },
+
+  "static_noise_anim": {
+    "anim_type": "flip_book",
+    "initial_uv": [ 0, 0 ],
+    "frame_count": 8,
+    "frame_step": 64,
+    "fps": 12,
+    "reversible": false,
+    "easing": "linear"
   }
 }
