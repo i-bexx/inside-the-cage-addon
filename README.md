@@ -17,7 +17,7 @@
 
 | Metric | Value |
 |:---|:---:|
-| **Script API Files** | 44 |
+| **Script API Files** | 48 |
 | **JSON UI Files** | 43 |
 | **Entity Files** | 16 |
 | **Item Files** | 24 |
@@ -75,12 +75,12 @@ Every HUD element updates live from server scripts and custom JSON UI.
 
 <table>
   <tr>
-    <td align="center"><b>Live 3D Doll & Sanity Feedback</b><br><img src="./assets/gifs/ui/mini_player.gif" alt="Mini Player" width="350"/></td>
+    <td align="center"><b>Live 3D Doll</b><br><img src="./assets/gifs/ui/mini_player.gif" alt="Mini Player" width="350"/></td>
     <td align="center"><b>Shop, Vote & Upgrade Menu</b><br><img src="./assets/gifs/ui/main_panel.gif" alt="Main Panel" width="350"/></td>
   </tr>
   <tr>
-    <td align="center"><b>Live Compass & Coordinates</b><br><img src="./assets/gifs/ui/compass.gif" alt="Compass" width="350"/></td>
-    <td align="center"><b>Position Lost Alert</b><br><img src="./assets/gifs/ui/position_lost.gif" alt="Position Lost" width="350"/></td>
+    <td align="center"><b>Live Navigation</b><br><img src="./assets/gifs/ui/navigation.gif" alt="Navigation" width="350"/></td>
+    <td align="center"><b>Navigation Static</b><br><img src="./assets/gifs/ui/navigation_static.gif" alt="Position Lost" width="350"/></td>
   </tr>
   <tr>
     <td align="center"><b>Stamina Depletion</b><br><img src="./assets/gifs/ui/stamina_bar_deplete.gif" alt="Stamina Deplete" width="350"/></td>
