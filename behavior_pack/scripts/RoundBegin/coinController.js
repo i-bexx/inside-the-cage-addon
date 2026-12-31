@@ -81,7 +81,6 @@ async function spawnCoin() {
         dimension.spawnEntity(CONFIG.ENTITY_TYPE, { x: locationObject.x + 0.5, y: locationObject.y, z: locationObject.z + 0.5 });
         tickingAreaLocations.push({ locationObject, areaName });
         world.setDynamicProperty("active_coin_locations", JSON.stringify(tickingAreaLocations));
-        world.sendMessage(`Coin location: ${locationObject.x} ${locationObject.y} ${locationObject.z}`);
     } catch (error) {}
 
     removeTickingArea(areaName);

@@ -64,7 +64,6 @@ export async function spawnCages() {
             });
             tickingAreaLocations.push({ locationObject, areaName });
             world.setDynamicProperty("active_cage_locations", JSON.stringify(tickingAreaLocations));
-            dimension.runCommand(`say @a "Cage ${i + 1} spawned at ${JSON.stringify(locationObject)}"`);
         } catch (error) {}
 
         removeTickingArea(areaName);
